@@ -21,10 +21,20 @@ a {color: #e0c58d !important;}
 """, unsafe_allow_html=True)
 
 projects = [
-    ("Badminton Court Booking App", "A Java application for selecting time slots, booking courts and viewing booking history, with membership discounts and cancellation policies.", ["Real-time slot availability", "Admin and member roles", "Automated receipt generation"], ["Java", "OOP", "JavaFX"]),
-    ("Inventory Management App", "An Android inventory app with low-stock alerts and product categorization. Built with ViewModel, Flow and StateFlow.", ["Barcode scanning", "Real-time stock visualizations", "PDF and CSV report exports"], ["Kotlin", "SQLite", "Android Studio"]),
-    ("Tender Prediction System", "A platform developed with Gaia Science to prioritize promising tenders, allocate resources and monitor staff workload.", ["AI driven tender scoring", "Resource planning by workload and expertise", "Task tracking and bid performance dashboards"], ["Python", "AI", "Data Analytics"]),
-    ("Restaurant Management System", "A full-stack restaurant application with analytics for sales trends, peak hours and inventory health.", ["Live orders and inventory with Firestore", "Sales forecasting and interactive charts", "Role based access for staff"], ["HTML", "CSS", "JavaScript", "Firebase"]),
+    ("SmartBite: AI-Driven Restaurant Analytics Platform", "https://github.com/guanliang03/software-development-", [
+        "Architected a real-time Firebase backend to synchronize data between cashiers and the kitchen, eliminating synchronization delays.",
+        "Developed a QR code ordering system and cashier payment module, enabling direct ordering and reducing table turnover time by 35%.",
+        "Designed automated non-functional testing workflows with Playwright and Mockaroo, saving 10 hours of manual testing while ensuring data integrity under simulated loads.",
+    ], ["Firebase", "Playwright", "Mockaroo", "AI Analytics"]),
+    ("StockSync App", "https://github.com/guanliang03/StockSync", [
+        "Architected a local inventory app with Jetpack Compose and Room to track stock levels and trigger low-ingredient alerts.",
+        "Developed an XGBoost inventory forecasting module using historical sales data, reducing food waste by 35%.",
+    ], ["Jetpack Compose", "Room", "XGBoost"]),
+    ("GaiaTender: Tender Prediction System", "https://github.com/guanliang03/GaiaTender", [
+        "Designed and developed an AI-powered tender prediction platform integrating data collection, preprocessing, predictive analytics and visualization.",
+        "Optimized a rule-based algorithm using historical tender datasets to estimate winning probabilities and identify key factors influencing bidding outcomes.",
+        "Built an automated ETL pipeline processing over 1,000 historical tender records, reducing manual data preparation time by approximately 80%.",
+    ], ["Python", "Predictive Analytics", "ETL"]),
 ]
 
 page = st.sidebar.radio("Portfolio", ["Overview", "Projects", "Education & exchange", "Contact"])
@@ -44,7 +54,7 @@ if page == "Overview":
     st.subheader("About me")
     st.write("I am a third-year Software Engineering student majoring in Information Systems at Universiti Kebangsaan Malaysia. I build applications ranging from Android apps to data analytics systems using Python, Java, Kotlin and SQL.")
     cols = st.columns(4)
-    for col, value, label in zip(cols, ["3.77", "4+", "2", "8+"], ["GPA", "Projects", "Countries studied", "Technologies"]):
+    for col, value, label in zip(cols, ["3.77", "3", "2", "8+"], ["GPA", "Featured projects", "Countries studied", "Technologies"]):
         col.metric(label, value)
     st.subheader("Technical skills")
     tags(["Java", "Python", "JavaScript", "SQL", "C / C++", "Kotlin", "Git", "Docker"])
@@ -52,10 +62,10 @@ if page == "Overview":
     st.markdown("- **Huawei ICT Competition Malaysia 2024/2025** · Third Prize, national Computing Track\n- **Codenection 2024** · Top 40 of over 200 teams\n- **Certifications** · Google UX Design, Alibaba Cloud Certified Associate, Cisco Introduction to Data Science")
 elif page == "Projects":
     st.title("Key projects")
-    for title, description, features, stack in projects:
+    for title, source, features, stack in projects:
         with st.container(border=True):
             st.subheader(title)
-            st.write(description)
+            st.markdown(f"[Source Code]({source})")
             for feature in features:
                 st.markdown(f"- {feature}")
             tags(stack)
