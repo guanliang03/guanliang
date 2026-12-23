@@ -1,0 +1,86 @@
+from pathlib import Path
+
+import streamlit as st
+
+
+ROOT = Path(__file__).parent
+st.set_page_config(page_title="Liew Guan Liang | Portfolio", page_icon="💻", layout="wide")
+
+st.markdown("""
+<style>
+.stApp {background: #101113; color: #ece9df;}
+[data-testid="stSidebar"] {background: #191a1d;}
+h1, h2, h3 {color: #ece9df !important; letter-spacing: -0.035em;}
+.eyebrow {color: #c9ab72; font-size: .8rem; letter-spacing: .22em; font-weight: 700;}
+.hero-name {font-size: clamp(2.6rem, 6vw, 5.5rem); font-weight: 750; line-height: 1.06; color: #f0eadc; margin: .4rem 0 1rem;}
+.subtle {color: #b6b3ab; font-size: 1.1rem;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-color: #383735 !important;}
+.tag {display: inline-block; border: 1px solid #554b37; color: #e0c58d; border-radius: 20px; padding: 3px 11px; margin: 3px 4px 3px 0; font-size: .78rem;}
+a {color: #e0c58d !important;}
+</style>
+""", unsafe_allow_html=True)
+
+projects = [
+    ("Badminton Court Booking App", "A Java application for selecting time slots, booking courts and viewing booking history, with membership discounts and cancellation policies.", ["Real-time slot availability", "Admin and member roles", "Automated receipt generation"], ["Java", "OOP", "JavaFX"]),
+    ("Inventory Management App", "An Android inventory app with low-stock alerts and product categorization. Built with ViewModel, Flow and StateFlow.", ["Barcode scanning", "Real-time stock visualizations", "PDF and CSV report exports"], ["Kotlin", "SQLite", "Android Studio"]),
+    ("Tender Prediction System", "A platform developed with Gaia Science to prioritize promising tenders, allocate resources and monitor staff workload.", ["AI driven tender scoring", "Resource planning by workload and expertise", "Task tracking and bid performance dashboards"], ["Python", "AI", "Data Analytics"]),
+    ("Restaurant Management System", "A full-stack restaurant application with analytics for sales trends, peak hours and inventory health.", ["Live orders and inventory with Firestore", "Sales forecasting and interactive charts", "Role based access for staff"], ["HTML", "CSS", "JavaScript", "Firebase"]),
+]
+
+page = st.sidebar.radio("Portfolio", ["Overview", "Projects", "Education & exchange", "Contact"])
+st.sidebar.markdown("[GitHub](https://github.com/guanliang03) · [LinkedIn](https://www.linkedin.com/in/guanliang03)")
+
+def tags(values):
+    st.markdown("".join(f'<span class="tag">{value}</span>' for value in values), unsafe_allow_html=True)
+
+if page == "Overview":
+    left, right = st.columns([3, 1], vertical_alignment="center")
+    with left:
+        st.markdown('<div class="eyebrow">SOFTWARE ENGINEERING PORTFOLIO</div><div class="hero-name">Liew Guan Liang</div><div class="subtle">Software Engineering student · Petronas Scholar</div>', unsafe_allow_html=True)
+    with right:
+        if (ROOT / "profile.png").exists():
+            st.image(str(ROOT / "profile.png"), use_container_width=True)
+    st.divider()
+    st.subheader("About me")
+    st.write("I am a third-year Software Engineering student majoring in Information Systems at Universiti Kebangsaan Malaysia. I build applications ranging from Android apps to data analytics systems using Python, Java, Kotlin and SQL.")
+    cols = st.columns(4)
+    for col, value, label in zip(cols, ["3.77", "4+", "2", "8+"], ["GPA", "Projects", "Countries studied", "Technologies"]):
+        col.metric(label, value)
+    st.subheader("Technical skills")
+    tags(["Java", "Python", "JavaScript", "SQL", "C / C++", "Kotlin", "Git", "Docker"])
+    st.subheader("Achievements")
+    st.markdown("- **Huawei ICT Competition Malaysia 2024/2025** · Third Prize, national Computing Track\n- **Codenection 2024** · Top 40 of over 200 teams\n- **Certifications** · Google UX Design, Alibaba Cloud Certified Associate, Cisco Introduction to Data Science")
+elif page == "Projects":
+    st.title("Key projects")
+    for title, description, features, stack in projects:
+        with st.container(border=True):
+            st.subheader(title)
+            st.write(description)
+            for feature in features:
+                st.markdown(f"- {feature}")
+            tags(stack)
+elif page == "Education & exchange":
+    st.title("Education & exchange")
+    st.subheader("Universiti Kebangsaan Malaysia")
+    st.write("Bachelor of Software Engineering · 2023–Present · GPA 3.77 / 4.0")
+    st.write("Petronas Scholar (PESP)")
+    st.subheader("STPM Science Stream")
+    st.write("SMK Green Road · 2020–2022")
+    for title, description, folder in [
+        ("Chonnam National University · South Korea", "Spring 2025 semester exchange in Computer Science, collaborating with international peers.", "cnu"),
+        ("Kunming University of Science and Technology · China", "Summer 2025 program focused on technological innovation and cultural exchange.", "kust"),
+    ]:
+        st.divider()
+        st.subheader(title)
+        st.write(description)
+        photos = sorted((ROOT / folder).glob("*.jpg"))
+        if photos:
+            for col, photo in zip(st.columns(len(photos)), photos):
+                col.image(str(photo), use_container_width=True)
+else:
+    st.title("Contact")
+    st.write("Let's connect.")
+    st.markdown("[Email](mailto:liewguanliang@hotmail.com) · [LinkedIn](https://www.linkedin.com/in/guanliang03) · [GitHub](https://github.com/guanliang03)")
+
+st.divider()
+st.caption("© 2026 Liew Guan Liang")
