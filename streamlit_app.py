@@ -37,7 +37,7 @@ projects = [
     ], ["Python", "Predictive Analytics", "ETL"]),
 ]
 
-page = st.sidebar.radio("Portfolio", ["Overview", "Projects", "Education & exchange", "Contact"])
+page = st.sidebar.radio("Portfolio", ["Overview", "Work experience", "Projects", "Education & exchange", "Contact"])
 st.sidebar.markdown("[GitHub](https://github.com/guanliang03) · [LinkedIn](https://www.linkedin.com/in/guanliang03)")
 
 def tags(values):
@@ -54,12 +54,19 @@ if page == "Overview":
     st.subheader("About me")
     st.write("I am a third-year Software Engineering student majoring in Information Systems at Universiti Kebangsaan Malaysia. I build applications ranging from Android apps to data analytics systems using Python, Java, Kotlin and SQL.")
     cols = st.columns(4)
-    for col, value, label in zip(cols, ["3.77", "3", "2", "8+"], ["GPA", "Featured projects", "Countries studied", "Technologies"]):
+    for col, value, label in zip(cols, ["3.84", "3", "2", "8+"], ["CGPA", "Featured projects", "Countries studied", "Technologies"]):
         col.metric(label, value)
     st.subheader("Technical skills")
     tags(["Java", "Python", "JavaScript", "SQL", "C / C++", "Kotlin", "Git", "Docker"])
     st.subheader("Achievements")
-    st.markdown("- **Huawei ICT Competition Malaysia 2024/2025** · Third Prize, national Computing Track\n- **Codenection 2024** · Top 40 of over 200 teams\n- **Certifications** · Google UX Design, Alibaba Cloud Certified Associate, Cisco Introduction to Data Science")
+    st.markdown("- **Huawei ICT Competition Malaysia 2024/2025** · Third Prize, national Computing Track\n- **Codenection 2024** · Top 40 of over 200 teams\n- **Certifications** · Google UX Design, Alibaba Cloud Certified Associate, Cisco CCNA Introduction to Networks")
+elif page == "Work experience":
+    st.title("Work experience")
+    with st.container(border=True):
+        st.subheader("Visiting Researcher (Research Intern)")
+        st.write("Ontario Tech University · Oshawa, Canada")
+        st.caption("Aug. 2026 – Dec. 2026")
+        st.markdown("- Conducted research on human-robot interaction (HRI) and human-machine trust, evaluating user collaboration with autonomous robotic systems.\n- Engineered and enhanced *brandoXR*, an Extended Reality (XR) Unity application for the Unitree Go1 quadruped robot, using Unity XR SDK and VITURE XR SDK.\n- Co-authored a research manuscript investigating trust calibration and visualization techniques in human-robot interfaces.")
 elif page == "Projects":
     st.title("Key projects")
     for title, source, features, stack in projects:
@@ -72,7 +79,7 @@ elif page == "Projects":
 elif page == "Education & exchange":
     st.title("Education & exchange")
     st.subheader("Universiti Kebangsaan Malaysia")
-    st.write("Bachelor of Software Engineering · 2023–Present · GPA 3.77 / 4.0")
+    st.write("Bachelor of Software Engineering · 2023–Present · CGPA 3.84 / 4.0")
     st.write("Petronas Scholar (PESP)")
     st.subheader("STPM Science Stream")
     st.write("SMK Green Road · 2020–2022")
